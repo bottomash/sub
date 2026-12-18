@@ -37,8 +37,15 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     use:
       - tag
+    filter: 美国
+    exclude-filter: 3[xX]|5[xX]|10[xX]|家宽
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/AI.png
 
+  - name: SSH
+    type: select
+    use:
+      - tag
+    
   - name: Auto
     type: fallback
     interval: 300
@@ -46,7 +53,7 @@ proxy-groups:
     proxies:
       - PROXY
     include-all: true
-    filter: (日本|香港|新加坡|韩国|土耳其)
+    filter: (日本|香港|新加坡|韩国)
     exclude-filter: 3[xX]|5[xX]|10[xX]|家宽|星链|住宅|游戏
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Auto.png
 
@@ -112,7 +119,7 @@ rule-providers:
 
 rules:
   - RULE-SET,agi,AGI
-  - RULE-SET,ssh,AGI
+  - RULE-SET,ssh,SSH
   - RULE-SET,onedrive,OneDrive
   - RULE-SET,direct,DIRECT
   - RULE-SET,proxy,Auto
