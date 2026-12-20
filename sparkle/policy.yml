@@ -118,6 +118,7 @@ rule-providers:
     url: https://raw.zhai.dev/bottomash/sub/latest/rule/onedrive.txt
 
 rules:
+  - DOMAIN-SUFFIX,onedrive.live.com,Auto
   - RULE-SET,agi,AGI
   - RULE-SET,ssh,SSH
   - RULE-SET,onedrive,OneDrive
