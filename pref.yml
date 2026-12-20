@@ -39,6 +39,8 @@ rulesets:
   rulesets:
     - rule: DOMAIN-SUFFIX,onedrive.live.com
       group: Auto
+    - rule: DOMAIN-SUFFIX,ad.12306.cn
+      group: REJECT
     - rule: RULE-SET,agi
       group: AGI
     - rule: RULE-SET,ssh
