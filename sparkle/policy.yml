@@ -38,13 +38,15 @@ proxy-groups:
     use:
       - tag
     filter: 美国
-    exclude-filter: 3[xX]|5[xX]|10[xX]|家宽
+    exclude-filter: 3[xX]|5[xX]|10[xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/AI.png
 
   - name: SSH
     type: select
     use:
       - tag
+    filter: 日本|香港|新加坡|韩国
+    icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/America_Map.png
     
   - name: Auto
     type: fallback
@@ -54,14 +56,14 @@ proxy-groups:
       - PROXY
     include-all: true
     filter: (日本|香港|新加坡|韩国)
-    exclude-filter: 3[xX]|5[xX]|10[xX]|家宽|星链|住宅|游戏
+    exclude-filter: 3[xX]|5[xX]|10[xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Auto.png
 
   - name: PROXY
     type: select
     include-all: true
-    filter: (日本|香港|新加坡|韩国|土耳其)
-    exclude-filter: 3[xX]|5[xX]|10[xX]|家宽|星链|住宅|游戏|台湾
+    filter: (日本|香港|新加坡|韩国)
+    exclude-filter: 3[xX]|5[xX]|10[xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Proxy.png
 
   - name: OneDrive
