@@ -37,6 +37,8 @@ rulesets:
   enabled: true
   overwrite_original_rules: true
   rulesets:
+    - rule: DOMAIN-SUFFIX,onedrive.live.com
+      group: Auto
     - rule: RULE-SET,agi
       group: AGI
     - rule: RULE-SET,ssh
