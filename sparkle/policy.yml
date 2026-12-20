@@ -119,6 +119,7 @@ rule-providers:
 
 rules:
   - DOMAIN-SUFFIX,onedrive.live.com,Auto
+  - DOMAIN-SUFFIX,ad.12306.cn,REJECT
   - RULE-SET,agi,AGI
   - RULE-SET,ssh,SSH
   - RULE-SET,onedrive,OneDrive
