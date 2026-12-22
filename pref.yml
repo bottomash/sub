@@ -62,24 +62,26 @@ proxy_groups:
     - name: AGI
       type: fallback
       rule:
-        - (?=.*(?:美国))(?!.*(?:3[xX]|5[xX]|10[xX])).*$
+        - "[美国].*[12][xX]"
       url: https://www.gstatic.com/generate_204
       interval: 300
     - name: SSH
-      type: select
+      type: fallback
       rule:
-        - 日本|香港|新加坡|韩国
+        - "[日本|香港|新加坡|韩国].*[12][xX]"
+      url: https://www.gstatic.com/generate_204
+      interval: 300
     - name: Auto
       type: fallback
       rule:
         - "[]PROXY"
-        - (?=.*(?:(日本|香港|新加坡|韩国)))(?!.*(?:3[xX]|5[xX]|10[xX])).*$
+        - "[日本|香港|新加坡|韩国].*[12][xX]"
       url: https://www.gstatic.com/generate_204
       interval: 300
     - name: PROXY
       type: select
       rule:
-        - (?=.*(?:(日本|香港|新加坡|韩国)))(?!.*(?:3[xX]|5[xX]|10[xX])).*$
+        - "[日本|香港|新加坡|韩国].*[12][xX]"
     - name: OneDrive
       type: select
       rule:
