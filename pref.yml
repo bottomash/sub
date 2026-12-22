@@ -81,7 +81,7 @@ proxy_groups:
     - name: PROXY
       type: select
       rule:
-        - "[日本|香港|新加坡|韩国].*[12][xX]"
+        - (?=.*(?:[日本|香港|新加坡|韩国].*[12][xX]))(?!.*(?:家宽|游戏)).*$
     - name: OneDrive
       type: select
       rule:
