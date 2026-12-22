@@ -56,6 +56,7 @@ proxy-groups:
     type: select
     include-all: true
     filter: '[日本|香港|新加坡|韩国].*[12][xX]'
+    exclude-filter: 家宽|游戏
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Proxy.png
 
   - name: OneDrive
