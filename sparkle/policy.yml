@@ -28,7 +28,7 @@ proxy-groups:
     interval: 300
     url: https://www.gstatic.com/generate_204
     include-all: true
-    filter: `[美国].*[12][xX]`
+    filter: '[美国].*[12][xX]'
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/AI.png
 
   - name: SSH
@@ -36,7 +36,7 @@ proxy-groups:
     interval: 300
     url: https://www.gstatic.com/generate_204
     include-all: true
-    filter: `[日本|香港|新加坡|韩国].*[12][xX]`
+    filter: '[日本|香港|新加坡|韩国].*[12][xX]'
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/America_Map.png
     
   - name: Auto
@@ -46,13 +46,13 @@ proxy-groups:
     proxies:
       - PROXY
     include-all: true
-    filter: `[日本|香港|新加坡|韩国].*[12][xX]`
+    filter: '[日本|香港|新加坡|韩国].*[12][xX]'
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Auto.png
 
   - name: PROXY
     type: select
     include-all: true
-    filter: `[日本|香港|新加坡|韩国].*[12][xX]`
+    filter: '[日本|香港|新加坡|韩国].*[12][xX]'
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Proxy.png
 
   - name: OneDrive
