@@ -21,31 +21,22 @@ dns:
     - 223.5.5.5
     - 119.29.29.29
 
-proxy-providers:
-  tag:
-    type: file
-    path: C:\Users\haoran\AppData\Roaming\sparkle\profiles\1a2035bc54f.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
 
 proxy-groups:
   - name: AGI
     type: fallback
     interval: 300
     url: https://www.gstatic.com/generate_204
-    use:
-      - tag
-    filter: 美国
-    exclude-filter: 3[xX]|5[xX]|10[xX]
+    include-all: true
+    filter: [美国].*[12][xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/AI.png
 
   - name: SSH
-    type: select
-    use:
-      - tag
-    filter: 日本|香港|新加坡|韩国
+    type: fallback
+    interval: 300
+    url: https://www.gstatic.com/generate_204
+    include-all: true
+    filter: [日本|香港|新加坡|韩国].*[12][xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/America_Map.png
     
   - name: Auto
@@ -55,15 +46,13 @@ proxy-groups:
     proxies:
       - PROXY
     include-all: true
-    filter: (日本|香港|新加坡|韩国)
-    exclude-filter: 3[xX]|5[xX]|10[xX]
+    filter: [日本|香港|新加坡|韩国].*[12][xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Auto.png
 
   - name: PROXY
     type: select
     include-all: true
-    filter: (日本|香港|新加坡|韩国)
-    exclude-filter: 3[xX]|5[xX]|10[xX]
+    filter: [日本|香港|新加坡|韩国].*[12][xX]
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Proxy.png
 
   - name: OneDrive
