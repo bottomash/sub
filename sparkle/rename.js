@@ -26,7 +26,6 @@ function applyNodeOverride(config) {
   delete config["global-client-fingerprint"];
 
   let proxies = Array.isArray(config.proxies) ? config.proxies : [];
-  const renamed = new Map();
 
   for (const proxy of proxies) {
     if (
@@ -35,71 +34,11 @@ function applyNodeOverride(config) {
       !Array.isArray(proxy) &&
       typeof proxy.name === "string"
     ) {
-      const from = proxy.name;
-      const to = renameNode(from);
-      proxy.name = to;
-      if (from !== to && !renamed.has(from)) {
-        renamed.set(from, to);
-      }
+      proxy.name = renameNode(proxy.name);
     }
   }
 
   config.proxies = proxies;
-
-  // 节点改名后同步更新引用旧节点名的位置，避免策略组/规则指向不存在的节点
-  const groups = Array.isArray(config["proxy-groups"])
-    ? config["proxy-groups"]
-    : [];
-  const groupNames = new Set();
-
-  for (const group of groups) {
-    if (
-      group &&
-      typeof group === "object" &&
-      !Array.isArray(group) &&
-      typeof group.name === "string"
-    ) {
-      groupNames.add(group.name);
-    }
-  }
-
-  const renameRef = (name) => {
-    if (typeof name !== "string" || groupNames.has(name)) {
-      return name;
-    }
-    return renamed.has(name) ? renamed.get(name) : name;
-  };
-
-  for (const group of groups) {
-    if (
-      group &&
-      typeof group === "object" &&
-      !Array.isArray(group) &&
-      Array.isArray(group.proxies)
-    ) {
-      group.proxies = group.proxies.map(renameRef);
-    }
-  }
-
-  const rules = Array.isArray(config.rules) ? config.rules : [];
-
-  for (let index = 0; index < rules.length; index++) {
-    const rule = rules[index];
-    if (typeof rule !== "string") {
-      continue;
-    }
-    const parts = rule.split(",");
-    const targetIndex = parts[0] === "MATCH" ? 1 : 2;
-    if (targetIndex >= parts.length) {
-      continue;
-    }
-    const target = parts[targetIndex].trim();
-    const renamedTarget = renameRef(target);
-    if (renamedTarget !== target) {
-      parts[targetIndex] = parts[targetIndex].replace(target, () => renamedTarget);
-      rules[index] = parts.join(",");
-    }
-  }
 
   return config;
 }
