@@ -62,20 +62,20 @@ proxy_groups:
     - name: AGI
       type: fallback
       rule:
-        - "[美国].*[12][xX]"
+        - (?=.*(?:[美国].*[12][xX]))(?!.*(?:家宽|游戏)).*$
       url: https://www.gstatic.com/generate_204
       interval: 300
     - name: SSH
       type: fallback
       rule:
-        - "[日本|香港|新加坡|韩国].*[12][xX]"
+        - (?=.*(?:[日本|香港|新加坡|韩国].*[12][xX]))(?!.*(?:家宽|游戏)).*$
       url: https://www.gstatic.com/generate_204
       interval: 300
     - name: Auto
       type: fallback
       rule:
         - "[]PROXY"
-        - "[日本|香港|新加坡|韩国].*[12][xX]"
+        - (?=.*(?:[日本|香港|新加坡|韩国].*[12][xX]))(?!.*(?:家宽|游戏)).*$
       url: https://www.gstatic.com/generate_204
       interval: 300
     - name: PROXY
