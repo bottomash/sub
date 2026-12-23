@@ -4,16 +4,10 @@ function renameNode(name) {
   }
 
   return name
-    .replace(/美国[\s\-－—_]*/g, "")
     .replace(/(\d)x/g, "$1X")
     .replace(/(\S+)(\d{2}) (\|) (\w{2})/g, " $1 $2")
     .replace(/(丨)(\d{1,2}X) (\w{2})/g, " $2")
-    .replace(/(ˣ¹)/g, " 1X")
-    .replace(/(ˣ²)/g, " 2X")
-    .replace(/(ˣ³)/g, " 3X")
-    .replace(/(ˣ⁴)/g, " 4X")
-    .replace(/(ˣ⁵)/g, " 5X")
-    .replace(/(\p{Script=Han}{2,5})(丨)/gu, " $1$2")
+    .replace(/ˣ([¹²³⁴⁵])/g, (_, n) => ` ${"¹²³⁴⁵".indexOf(n) + 1}X`)
     .replace(/\s+/g, " ")
     .trim();
 }
