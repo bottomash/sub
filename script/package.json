@@ -2,7 +2,9 @@
   "name": "sub-config",
   "private": true,
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "postinstall": "node -e \"import('node:child_process').then(({execSync})=>{try{execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}})\""
+  },
   "dependencies": {
     "yaml": "^2.9.0"
   }

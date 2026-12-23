@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+matched=$(git diff --cached --name-only --diff-filter=ACMR -- \
+  sparkle/policy.yml \
+  sparkle/rename.js \
+  script/build-configs.mjs \
+  sparkle/sparkle-override.js \
+  surge/policy.conf \
+  pref.yml)
+
+if [ -z "$matched" ]; then
+  exit 0
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: 未找到 node，无法自动生成客户端配置。请先安装 Node.js 22。" >&2
+  exit 1
+fi
+
+if [ ! -d "$repo_root/script/node_modules/yaml" ]; then
+  echo "pre-commit: 缺少 script/node_modules 依赖，请先在 script 目录运行 npm ci。" >&2
+  exit 1
+fi
+
+node "$repo_root/script/build-configs.mjs"
+git add -- sparkle/sparkle-override.js surge/policy.conf pref.yml

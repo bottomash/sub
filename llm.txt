@@ -9,6 +9,7 @@
 ```pwsh
 cd script && npm ci
 ```
+(`postinstall` automatically runs `git config core.hooksPath .githooks`.)
 
 ## Layout & Entries
 - `sparkle/policy.yml` — source of truth for Mihomo/Sparkle base config, DNS, proxy-groups, rule-providers, rules
@@ -18,6 +19,7 @@ cd script && npm ci
   - `sparkle/sparkle-override.js` (generated Sparkle JS override merging `rename.js` + `policy.yml`)
   - `surge/policy.conf` (generated Surge managed config)
   - `pref.yml` (generated subconverter config)
+- `.githooks/pre-commit` — cross-platform POSIX hook (LF enforced via `.gitattributes`, executable bit `100755`); auto-runs `node script/build-configs.mjs` and stages generated files whenever source or generated files are staged in a commit
 - `.github/workflows/docker.yml` — manual (`workflow_dispatch`) Docker image build & push
 
 ## Build / Verify Commands

@@ -7,6 +7,8 @@
 ## 目录结构
 
 ```text
+├── .githooks/
+│   └── pre-commit            # 本地提交前自动生成客户端配置（Win / Ubuntu 通用）
 ├── .github/workflows/
 │   └── docker.yml            # 构建并发布 Docker 镜像
 ├── sparkle/
@@ -64,7 +66,7 @@ node build-configs.mjs          # 本地生成 Sparkle 合并覆写、Surge 和 
 node build-configs.mjs --check  # 校验产物是否与源文件一致
 ```
 
-本地建议使用 Node.js 22。项目没有 `npm run build` 或 `npm run check`，生成和校验均通过 Node.js 直接调用脚本完成。修改源文件后请在本地运行生成脚本并提交产物；`--check` 以退出码 0 表示三个生成文件均与当前源文件一致。
+本地建议使用 Node.js 22。在 `script` 目录执行 `npm ci` 时会自动启用 `.githooks/pre-commit` 钩子（也可手动执行 `git config core.hooksPath .githooks`）；之后在 Windows 或 Ubuntu 上每次 `git commit` 只要涉及源文件或生成产物，钩子都会自动重新生成并把最新产物一起加入本次提交。项目没有 `npm run build` 或 `npm run check`，也可手动运行上述命令生成或校验（`--check` 退出码 0 表示一致）。
 
 ## 使用方式
 
@@ -128,7 +130,7 @@ https://raw.zhai.dev/bottomash/sub/latest/surge/policy.conf
 
 ## 自动化
 
-- 客户端配置（`sparkle/sparkle-override.js`、`surge/policy.conf`、`pref.yml`）已改为本地生成并提交，不再通过 GitHub Actions 自动生成。
+- 客户端配置（`sparkle/sparkle-override.js`、`surge/policy.conf`、`pref.yml`）已改为本地通过 `.githooks/pre-commit` 在提交前自动生成并加入提交，不再通过 GitHub Actions 自动生成。
 - `docker.yml`：当前仅支持 `workflow_dispatch` 手动触发，运行后构建并推送 `bottomash/subconverter` Docker Hub 镜像。
 
 ## 规则集说明
