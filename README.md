@@ -12,7 +12,8 @@
 │   └── docker.yml            # 构建并发布 Docker 镜像
 ├── sparkle/
 │   ├── policy.yml            # Sparkle/Mihomo 主配置与单一策略源
-│   └── rename.js             # 配置源：节点重命名函数
+│   ├── rename.js             # 配置源：节点重命名函数
+│   └── sparkle-override.js   # [生成] Sparkle 合并覆写脚本（重命名 + 策略配置）
 ├── surge/
 │   └── policy.conf           # [生成] Surge 托管配置
 ├── rule/                     # 独立维护的 classical 规则集
@@ -38,6 +39,7 @@
 1. 在 `sparkle/policy.yml` 中直接维护 Sparkle/Mihomo 的基础配置、`tag` 节点提供者、策略组、规则提供者和规则顺序。`AGI` 只通过 `use: [tag]` 使用 TAG profile 的节点。
 2. 在 `sparkle/rename.js` 中维护节点重命名：`main(config)` 是 Sparkle 脚本覆盖的入口，Sparkle 执行 `main(config)` 并用返回值替换配置；`renameNode` 中的 `replace` 规则由生成脚本解析后写入 subconverter 偏好配置，脚本本身不会被生成脚本执行。YAML 覆盖的 `deepMerge` 会整体替换 `proxy-groups`/`rule-providers`/`rules` 这类数组，所以脚本不删这些字段，两个覆盖的先后顺序不影响结果。
 3. 运行 `script/build-configs.mjs`，生成：
+   - `sparkle/sparkle-override.js`：将 `sparkle/rename.js` 与 `sparkle/policy.yml` 合并为单个 Sparkle JS 覆写脚本。
    - `surge/policy.conf`：将共享策略组、规则提供者和规则转换为 Surge 格式的托管配置。`use` 的节点来源在 Surge 中转换为 `include-all-proxies`；名称为 `Global`（不区分大小写）的策略组不会写入 Surge 产物，并额外加入 `DOMAIN-SUFFIX,ad.12306.cn,REJECT`。
    - `pref.yml`：subconverter 的偏好配置，包含重命名规则、规则集映射、自定义策略组、`/clash` 别名以及关闭缓存的设置。
 4. `rule/*.txt` 独立维护，每行是一条 classical 规则；Sparkle、Surge 和 subconverter 可通过规则提供者或生成后的 URL 共用这些规则。
@@ -86,7 +88,13 @@ http://localhost:25500/sub?target=clash&url=<机场订阅地址>&new_name=true
 
 ### Sparkle / Mihomo
 
-直接使用并维护以下 Sparkle/Mihomo 配置：
+直接使用合并后的 Sparkle JS 覆写脚本（同时包含节点重命名与策略配置）：
+
+```text
+https://raw.zhai.dev/bottomash/sub/latest/sparkle/sparkle-override.js
+```
+
+或单独使用以下配置源：
 
 ```text
 https://raw.zhai.dev/bottomash/sub/latest/sparkle/policy.yml
@@ -121,7 +129,7 @@ https://raw.zhai.dev/bottomash/sub/latest/surge/policy.conf
 
 ## 自动化
 
-- `generate-configs.yml`：在 `latest` 分支上，当 `sparkle/policy.yml`、`sparkle/rename.js`、生成脚本、Node.js 依赖文件或该工作流变化时运行，也支持手动触发；工作流生成并提交 `surge/policy.conf` 和 `pref.yml`。
+- `generate-configs.yml`：在 `latest` 分支上，当 `sparkle/policy.yml`、`sparkle/rename.js`、生成脚本、Node.js 依赖文件或该工作流变化时运行，也支持手动触发；工作流生成并提交 `surge/policy.conf`、`pref.yml` 和 `sparkle/sparkle-override.js`。
 - `docker.yml`：当前仅支持 `workflow_dispatch` 手动触发，运行后构建并推送 `bottomash/subconverter` Docker Hub 镜像。
 
 ## 规则集说明

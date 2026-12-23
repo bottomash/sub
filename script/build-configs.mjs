@@ -9,6 +9,11 @@ const policyPath = path.join(rootDir, "sparkle", "policy.yml");
 const renamePath = path.join(rootDir, "sparkle", "rename.js");
 const surgeOutputPath = path.join(rootDir, "surge", "policy.conf");
 const prefOutputPath = path.join(rootDir, "pref.yml");
+const sparkleOverrideOutputPath = path.join(
+  rootDir,
+  "sparkle",
+  "sparkle-override.js",
+);
 
 const surgeManagedConfig =
   "#!MANAGED-CONFIG https://raw.zhai.dev/bottomash/sub/latest/surge/policy.conf";
@@ -300,11 +305,83 @@ async function loadSources() {
   return { policy, renameSource };
 }
 
+function buildSparkleOverride(policy, renameSource) {
+  const normalizedRename = renameSource.replace(/\r\n/g, "\n").trim();
+  const mainIndex = normalizedRename.indexOf("\nfunction main(");
+  if (mainIndex === -1) {
+    throw new Error("rename.js 缺少 main 函数");
+  }
+  const renameHelpers = normalizedRename.slice(0, mainIndex).trimEnd();
+  if (!renameHelpers.includes("function applyNodeOverride")) {
+    throw new Error("rename.js 缺少 applyNodeOverride 函数");
+  }
+
+  return [
+    "// 此文件由 script/build-configs.mjs 根据 sparkle/rename.js 和 sparkle/policy.yml 自动生成，请勿手动修改。",
+    "",
+    renameHelpers,
+    "",
+    `const policyOverride = ${JSON.stringify(policy, null, 2)};`,
+    "",
+    'const replaceKeys = new Set(["proxy-groups", "rule-providers", "rules"]);',
+    "",
+    "function isPlainObject(value) {",
+    '  return Boolean(value) && typeof value === "object" && !Array.isArray(value);',
+    "}",
+    "",
+    "function cloneValue(value) {",
+    "  if (Array.isArray(value)) {",
+    "    return value.map(cloneValue);",
+    "  }",
+    "  if (isPlainObject(value)) {",
+    "    const result = {};",
+    "    for (const [key, item] of Object.entries(value)) {",
+    "      result[key] = cloneValue(item);",
+    "    }",
+    "    return result;",
+    "  }",
+    "  return value;",
+    "}",
+    "",
+    "function deepMerge(target, source) {",
+    "  const result = { ...target };",
+    "  for (const [key, value] of Object.entries(source)) {",
+    "    if (isPlainObject(value) && isPlainObject(result[key])) {",
+    "      result[key] = deepMerge(result[key], value);",
+    "    } else {",
+    "      result[key] = cloneValue(value);",
+    "    }",
+    "  }",
+    "  return result;",
+    "}",
+    "",
+    "function applyPolicyOverride(config) {",
+    "  const result = isPlainObject(config) ? { ...config } : {};",
+    "  for (const [key, value] of Object.entries(policyOverride)) {",
+    "    if (replaceKeys.has(key)) {",
+    "      result[key] = cloneValue(value);",
+    "    } else if (isPlainObject(value) && isPlainObject(result[key])) {",
+    "      result[key] = deepMerge(result[key], value);",
+    "    } else {",
+    "      result[key] = cloneValue(value);",
+    "    }",
+    "  }",
+    "  return result;",
+    "}",
+    "",
+    "function main(config) {",
+    "  return applyPolicyOverride(applyNodeOverride(config));",
+    "}",
+    "",
+  ].join("\n");
+}
+
 export async function generateArtifacts() {
   const { policy, renameSource } = await loadSources();
   return {
     [surgeOutputPath]: buildSurgePolicy(policy),
     [prefOutputPath]: buildPref(policy, renameSource),
+    [sparkleOverrideOutputPath]: buildSparkleOverride(policy, renameSource),
   };
 }
 

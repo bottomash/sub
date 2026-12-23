@@ -1,0 +1,37 @@
+# llm.txt
+
+## Stack
+- Node.js 22 (ESM, `.mjs`)
+- Dependency: `yaml` (in `script/package.json`)
+- GitHub Actions (`ubuntu-latest`), Docker (`metacubex/subconverter:latest`)
+
+## Install
+```pwsh
+cd script && npm ci
+```
+
+## Layout & Entries
+- `sparkle/policy.yml` — source of truth for Mihomo/Sparkle base config, DNS, proxy-groups, rule-providers, rules
+- `sparkle/rename.js` — source of truth for `renameNode` and `applyNodeOverride` (JS override entry `main(config)`)
+- `rule/*.txt` — classical rule-set files (`agi`, `apple`, `direct`, `onedrive`, `proxy`, `ssh`)
+- `script/build-configs.mjs` — generator & checker entry; reads `sparkle/policy.yml` and `sparkle/rename.js`, outputs:
+  - `sparkle/sparkle-override.js` (generated Sparkle JS override merging `rename.js` + `policy.yml`)
+  - `surge/policy.conf` (generated Surge managed config)
+  - `pref.yml` (generated subconverter config)
+- `.github/workflows/generate-configs.yml` — auto-generates and commits the 3 generated artifacts on pushes to `latest`
+- `.github/workflows/docker.yml` — manual (`workflow_dispatch`) Docker image build & push
+
+## Build / Verify Commands
+```pwsh
+node script/build-configs.mjs
+node script/build-configs.mjs --check
+```
+
+## No-Go Zones
+- Do not hand-edit generated files: `sparkle/sparkle-override.js`, `surge/policy.conf`, `pref.yml`. Always edit `sparkle/policy.yml` or `sparkle/rename.js` and re-run `node script/build-configs.mjs`.
+- Do not commit secrets or force-push.
+
+## Gotchas
+- `parseRenameRules` in `script/build-configs.mjs` parses `.replace(/.../g, "...")` calls in `sparkle/rename.js` using double-quoted replacement strings only; callback replacements (like superscript digits) are skipped for `pref.yml` but preserved verbatim in `sparkle/sparkle-override.js`.
+- `buildSparkleOverride` normalizes `\r\n` to `\n` from `sparkle/rename.js` so `--check` matches across Windows and Linux CI.
+- `sparkle/sparkle-override.js` replaces `proxy-groups`, `rule-providers`, and `rules` wholesale while deep-merging plain objects such as `dns` and keeping subscription `proxies` (renamed).
