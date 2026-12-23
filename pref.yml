@@ -8,26 +8,12 @@ node_pref:
   clash_use_new_field_name: true
   clash_proxies_style: flow
   rename_node:
-    - match: 美国[\s\-－—_]*
-      replace: ""
     - match: (\d)x
       replace: $1X
     - match: (\S+)(\d{2}) (\|) (\w{2})
       replace: " $1 $2"
     - match: (丨)(\d{1,2}X) (\w{2})
       replace: " $2"
-    - match: (ˣ¹)
-      replace: " 1X"
-    - match: (ˣ²)
-      replace: " 2X"
-    - match: (ˣ³)
-      replace: " 3X"
-    - match: (ˣ⁴)
-      replace: " 4X"
-    - match: (ˣ⁵)
-      replace: " 5X"
-    - match: (\p{Han}{2,5})(丨)
-      replace: " $1$2"
     - match: \s+
       replace: " "
 aliases:
