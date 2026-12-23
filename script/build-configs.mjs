@@ -156,6 +156,12 @@ function parseRenameRules(renameSource) {
   if (rules.length === 0) {
     throw new Error("没有从 rename.js 中解析出 renameNode 的 replace 规则");
   }
+  const replaceCount = [...renameBody.matchAll(/\.replace\(/g)].length;
+  if (rules.length !== replaceCount) {
+    throw new Error(
+      `rename.js 的 renameNode 中有 ${replaceCount - rules.length} 条 replace 规则无法转换为 pref.yml`,
+    );
+  }
   return rules;
 }
 
@@ -207,7 +213,7 @@ function buildSubconverterProxyGroup(group, groupNames, index) {
   };
 }
 
-function buildSubconverterRulesets(rules) {
+function buildSubconverterRulesets(rules, providers) {
   return rules.map((rule, ruleIndex) => {
     if (typeof rule !== "string") {
       throw new Error(`rules[${ruleIndex}] 必须是字符串`);
@@ -215,6 +221,16 @@ function buildSubconverterRulesets(rules) {
     const parts = rule.split(",").map((part) => part.trim());
     if (parts.length < 2) {
       throw new Error(`rules[${ruleIndex}] 格式无效：${rule}`);
+    }
+    if (parts[0] === "RULE-SET") {
+      const provider = requireObject(
+        providers[parts[1]],
+        `rule-provider ${parts[1]}`,
+      );
+      if (typeof provider.url !== "string" || !provider.url) {
+        throw new Error(`rule-provider ${parts[1]} 缺少 url`);
+      }
+      parts[1] = provider.url;
     }
     return {
       rule: parts.slice(0, -1).join(","),
@@ -253,6 +269,7 @@ function buildPref(policy, renameSource) {
     }),
   );
   const rules = requireArray(policy.rules, "rules");
+  const providers = requireObject(policy["rule-providers"], "rule-providers");
 
   const pref = {
     common: {
@@ -275,7 +292,7 @@ function buildPref(policy, renameSource) {
     rulesets: {
       enabled: true,
       overwrite_original_rules: true,
-      rulesets: buildSubconverterRulesets(rules),
+      rulesets: buildSubconverterRulesets(rules, providers),
     },
     proxy_groups: {
       custom_proxy_group: groups.map((group, index) =>

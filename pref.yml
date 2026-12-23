@@ -14,6 +14,16 @@ node_pref:
       replace: " $1 $2"
     - match: (丨)(\d{1,2}X) (\w{2})
       replace: " $2"
+    - match: (ˣ¹)
+      replace: " 1X"
+    - match: (ˣ²)
+      replace: " 2X"
+    - match: (ˣ³)
+      replace: " 3X"
+    - match: (ˣ⁴)
+      replace: " 4X"
+    - match: (ˣ⁵)
+      replace: " 5X"
     - match: \s+
       replace: " "
 aliases:
@@ -27,15 +37,15 @@ rulesets:
       group: Auto
     - rule: DOMAIN-SUFFIX,ad.12306.cn
       group: REJECT
-    - rule: RULE-SET,agi
+    - rule: RULE-SET,https://raw.zhai.dev/bottomash/sub/latest/rule/agi.txt
       group: AGI
-    - rule: RULE-SET,ssh
+    - rule: RULE-SET,https://raw.zhai.dev/bottomash/sub/latest/rule/ssh.txt
       group: SSH
-    - rule: RULE-SET,onedrive
+    - rule: RULE-SET,https://raw.zhai.dev/bottomash/sub/latest/rule/onedrive.txt
       group: OneDrive
-    - rule: RULE-SET,direct
+    - rule: RULE-SET,https://raw.zhai.dev/bottomash/sub/latest/rule/direct.txt
       group: DIRECT
-    - rule: RULE-SET,proxy
+    - rule: RULE-SET,https://raw.zhai.dev/bottomash/sub/latest/rule/proxy.txt
       group: Auto
     - rule: GEOIP,LAN
       group: DIRECT
