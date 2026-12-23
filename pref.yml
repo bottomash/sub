@@ -24,6 +24,10 @@ node_pref:
       replace: " 4X"
     - match: (ˣ⁵)
       replace: " 5X"
+    - match: ([🇦-🇿]{2})(\S)
+      replace: $1 $2
+    - match: "[|丨｜]"
+      replace: " "
     - match: \s+
       replace: " "
 aliases:

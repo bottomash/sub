@@ -12,6 +12,8 @@ function renameNode(name) {
     .replace(/(ˣ³)/g, " 3X")
     .replace(/(ˣ⁴)/g, " 4X")
     .replace(/(ˣ⁵)/g, " 5X")
+    .replace(/([🇦-🇿]{2})(\S)/gu, "$1 $2")
+    .replace(/[|丨｜]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
