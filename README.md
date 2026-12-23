@@ -1,6 +1,6 @@
 # sub
 
-基于 [subconverter](https://github.com/tindy2013/subconverter) 的个人代理订阅配置与规则仓库。`sparkle/policy.yml` 是 Sparkle/Mihomo 配置与客户端策略的单一配置源，`sparkle/rename.js` 维护节点重命名，`rule/*.txt` 是独立规则集；GitHub Actions 根据这些源文件生成 Surge 托管配置和 subconverter 偏好配置，并提供 Docker 镜像发布工作流。
+基于 [subconverter](https://github.com/tindy2013/subconverter) 的个人代理订阅配置与规则仓库。`sparkle/policy.yml` 是 Sparkle/Mihomo 配置与客户端策略的单一配置源，`sparkle/rename.js` 维护节点重命名，`rule/*.txt` 是独立规则集；本地通过生成脚本根据这些源文件生成 Sparkle 合并覆写脚本、Surge 托管配置和 subconverter 偏好配置，仓库另提供手动触发的 Docker 镜像发布工作流。
 
 项目来源：[tindy2013/subconverter](https://github.com/tindy2013/subconverter)
 
@@ -8,7 +8,6 @@
 
 ```text
 ├── .github/workflows/
-│   ├── generate-configs.yml  # 生成并提交客户端配置
 │   └── docker.yml            # 构建并发布 Docker 镜像
 ├── sparkle/
 │   ├── policy.yml            # Sparkle/Mihomo 主配置与单一策略源
@@ -61,11 +60,11 @@
 ```bash
 cd script
 npm ci
-node build-configs.mjs          # 生成 Surge 和 subconverter 两个产物
+node build-configs.mjs          # 本地生成 Sparkle 合并覆写、Surge 和 subconverter 三个产物
 node build-configs.mjs --check  # 校验产物是否与源文件一致
 ```
 
-CI 使用 Node.js 22；本地也建议使用 Node.js 22。项目没有 `npm run build` 或 `npm run check`，生成和校验均通过 Node.js 直接调用脚本完成。`--check` 以退出码 0 表示两个生成文件均与当前源文件一致。
+本地建议使用 Node.js 22。项目没有 `npm run build` 或 `npm run check`，生成和校验均通过 Node.js 直接调用脚本完成。修改源文件后请在本地运行生成脚本并提交产物；`--check` 以退出码 0 表示三个生成文件均与当前源文件一致。
 
 ## 使用方式
 
@@ -129,7 +128,7 @@ https://raw.zhai.dev/bottomash/sub/latest/surge/policy.conf
 
 ## 自动化
 
-- `generate-configs.yml`：在 `latest` 分支上，当 `sparkle/policy.yml`、`sparkle/rename.js`、生成脚本、Node.js 依赖文件或该工作流变化时运行，也支持手动触发；工作流生成并提交 `surge/policy.conf`、`pref.yml` 和 `sparkle/sparkle-override.js`。
+- 客户端配置（`sparkle/sparkle-override.js`、`surge/policy.conf`、`pref.yml`）已改为本地生成并提交，不再通过 GitHub Actions 自动生成。
 - `docker.yml`：当前仅支持 `workflow_dispatch` 手动触发，运行后构建并推送 `bottomash/subconverter` Docker Hub 镜像。
 
 ## 规则集说明

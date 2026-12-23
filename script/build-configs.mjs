@@ -385,11 +385,15 @@ export async function generateArtifacts() {
   };
 }
 
+function normalizeLineEndings(value) {
+  return value.replace(/\r\n/g, "\n");
+}
+
 async function checkArtifacts(artifacts) {
   let valid = true;
   for (const [outputPath, expected] of Object.entries(artifacts)) {
     const current = await readFile(outputPath, "utf8").catch(() => "");
-    if (current !== expected) {
+    if (normalizeLineEndings(current) !== normalizeLineEndings(expected)) {
       console.error(`${path.relative(rootDir, outputPath)} 不是由当前源文件生成的`);
       valid = false;
     }

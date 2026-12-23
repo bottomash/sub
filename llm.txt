@@ -14,11 +14,10 @@ cd script && npm ci
 - `sparkle/policy.yml` — source of truth for Mihomo/Sparkle base config, DNS, proxy-groups, rule-providers, rules
 - `sparkle/rename.js` — source of truth for `renameNode` and `applyNodeOverride` (JS override entry `main(config)`)
 - `rule/*.txt` — classical rule-set files (`agi`, `apple`, `direct`, `onedrive`, `proxy`, `ssh`)
-- `script/build-configs.mjs` — generator & checker entry; reads `sparkle/policy.yml` and `sparkle/rename.js`, outputs:
+- `script/build-configs.mjs` — local generator & checker entry; reads `sparkle/policy.yml` and `sparkle/rename.js`, outputs:
   - `sparkle/sparkle-override.js` (generated Sparkle JS override merging `rename.js` + `policy.yml`)
   - `surge/policy.conf` (generated Surge managed config)
   - `pref.yml` (generated subconverter config)
-- `.github/workflows/generate-configs.yml` — auto-generates and commits the 3 generated artifacts on pushes to `latest`
 - `.github/workflows/docker.yml` — manual (`workflow_dispatch`) Docker image build & push
 
 ## Build / Verify Commands
@@ -33,5 +32,5 @@ node script/build-configs.mjs --check
 
 ## Gotchas
 - `parseRenameRules` in `script/build-configs.mjs` parses `.replace(/.../g, "...")` calls in `sparkle/rename.js` using double-quoted replacement strings only; callback replacements (like superscript digits) are skipped for `pref.yml` but preserved verbatim in `sparkle/sparkle-override.js`.
-- `buildSparkleOverride` normalizes `\r\n` to `\n` from `sparkle/rename.js` so `--check` matches across Windows and Linux CI.
+- `buildSparkleOverride` and `checkArtifacts` normalize `\r\n` to `\n`, so local `--check` works identically on Windows and Ubuntu.
 - `sparkle/sparkle-override.js` replaces `proxy-groups`, `rule-providers`, and `rules` wholesale while deep-merging plain objects such as `dns` and keeping subscription `proxies` (renamed).
