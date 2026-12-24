@@ -49,6 +49,7 @@ DOMAIN-KEYWORD,gemini
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,businessaicode.googleapis.com
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
 DOMAIN-SUFFIX,gemma.ai
@@ -66,6 +67,7 @@ DOMAIN,aicode.clients.google.com
 DOMAIN,aicode.clients6.google.com
 DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients.google.com
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN,antigravity.static.usercontent.goog
