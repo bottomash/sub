@@ -1,3 +1,4 @@
+PROCESS-NAME,agy.exe
 PROCESS-NAME,codex.exe
 PROCESS-NAME,ChatGPT.exe
 
