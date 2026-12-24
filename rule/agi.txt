@@ -1,4 +1,3 @@
-PROCESS-NAME,Claude Setup.exe
 PROCESS-NAME,codex.exe
 PROCESS-NAME,ChatGPT.exe
 
@@ -18,7 +17,6 @@ DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN-SUFFIX,oaistatic.com
-DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,notebooklm.google.com
@@ -28,7 +26,6 @@ DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN,api.github.com
-DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,grok.com
@@ -41,7 +38,6 @@ DOMAIN,openrouter.ai
 DOMAIN,api.jetbrains.ai
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,jasper.ai
-DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,x.ai
