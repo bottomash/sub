@@ -62,7 +62,7 @@ proxy_groups:
     - name: AGI
       type: fallback
       rule:
-        - (?=.*(?:美国.*[12][xX]))(?!.*(?:家宽|游戏)).*$
+        - (?=.*(?:(美国|新加坡).*1[xX]))(?!.*(?:家宽|游戏)).*$
       url: https://www.gstatic.com/generate_204
       interval: 300
     - name: SSH

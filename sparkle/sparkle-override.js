@@ -76,7 +76,7 @@ const policyOverride = {
       "interval": 300,
       "url": "https://www.gstatic.com/generate_204",
       "include-all": true,
-      "filter": "美国.*[12][xX]",
+      "filter": "(美国|新加坡).*1[xX]",
       "exclude-filter": "家宽|游戏",
       "icon": "https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/AI.png"
     },
