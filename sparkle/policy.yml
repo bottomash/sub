@@ -26,8 +26,8 @@ proxy-groups:
     interval: 300
     url: https://www.gstatic.com/generate_204
     include-all: true
-    filter: '(美国|新加坡).*1[xX]'
-    exclude-filter: 家宽|游戏
+    filter: 美国|新加坡|日本
+    exclude-filter: 家宽|游戏|(3|5|10)X
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/AI.png
 
   - name: SSH
@@ -35,8 +35,8 @@ proxy-groups:
     interval: 300
     url: https://www.gstatic.com/generate_204
     include-all: true
-    filter: '(日本|香港|新加坡|韩国).*[12][xX]'
-    exclude-filter: 家宽|游戏
+    filter: 香港|日本|狮城|新加坡|韩国
+    exclude-filter: 家宽|游戏|(3|5|10)X
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/America_Map.png
     
   - name: Auto
@@ -46,15 +46,15 @@ proxy-groups:
     proxies:
       - PROXY
     include-all: true
-    filter: '(日本|香港|新加坡|韩国).*[12][xX]'
-    exclude-filter: 家宽|游戏
+    filter: 香港|日本|狮城|新加坡|韩国
+    exclude-filter: 家宽|游戏|(3|5|10)X
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Auto.png
 
   - name: PROXY
     type: select
     include-all: true
-    filter: '(日本|香港|新加坡|韩国).*[12][xX]'
-    exclude-filter: 家宽|游戏
+    filter: 香港|日本|狮城|新加坡|韩国
+    exclude-filter: 家宽|游戏|(3|5|10)X
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Proxy.png
 
   - name: OneDrive
@@ -69,6 +69,8 @@ proxy-groups:
     proxies:
       - DIRECT
       - Auto
+    include-all: true
+    filter: 土耳其|英国
     icon: https://raw.zhai.dev/Koolson/Qure/master/IconSet/Color/Global.png
 
 
@@ -79,24 +81,6 @@ rule-providers:
     behavior: classical
     interval: 86400
     url: https://raw.zhai.dev/bottomash/sub/latest/rule/agi.txt
-  ssh:
-    type: http
-    format: text
-    behavior: classical
-    interval: 86400
-    url: https://raw.zhai.dev/bottomash/sub/latest/rule/ssh.txt
-  apple:
-    type: http
-    format: text
-    behavior: classical
-    interval: 86400
-    url: https://raw.zhai.dev/bottomash/sub/latest/rule/apple.txt
-  proxy:
-    type: http
-    format: text
-    behavior: classical
-    interval: 86400
-    url: https://raw.zhai.dev/bottomash/sub/latest/rule/proxy.txt
   direct:
     type: http
     format: text
@@ -114,10 +98,12 @@ rules:
   - DOMAIN-SUFFIX,onedrive.live.com,Auto
   - DOMAIN-SUFFIX,ad.12306.cn,REJECT
   - RULE-SET,agi,AGI
-  - RULE-SET,ssh,SSH
+  - PROCESS-NAME,ssh.exe,SSH
+  - DST-PORT,22,SSH
+  - DST-PORT,29,SSH
+  - IP-CIDR,107.172.39.113/32,SSH
   - RULE-SET,onedrive,OneDrive
   - RULE-SET,direct,DIRECT
-  - RULE-SET,proxy,Auto
   - GEOIP,LAN,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,Auto
